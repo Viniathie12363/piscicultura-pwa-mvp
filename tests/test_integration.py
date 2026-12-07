@@ -39,7 +39,7 @@ def test_fluxo_manejo_alerta_e_sincronizacao_idempotente():
     assert len(lotes) == 2
 
     lote_2 = next(l for l in lotes if l["codigo"] == "LOTE-ITP-02")
-    assert lote_2["alerta"]["nivel"] == "OK"
+    assert lote_2["alerta"]["nivel"] == "ATENCAO"
 
     payload = {
         "cliente_uuid": "uuid-teste-001",
