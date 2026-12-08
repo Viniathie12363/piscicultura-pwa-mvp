@@ -13,10 +13,32 @@
   --err-bg: #451219;
   --err-border: #f87171;
   --focus: #fde047;
+  --font-scale: 1;
+}
+
+body.alto-contraste {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-alt: #1a1a1a;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --accent: #ffff00;
+  --accent-contrast: #000000;
+  --ok-bg: #002b18;
+  --ok-border: #00ff88;
+  --warn-bg: #332200;
+  --warn-border: #ffff00;
+  --err-bg: #3b0008;
+  --err-border: #ff5566;
+  --focus: #00ffff;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
 }
 
 body {
@@ -25,7 +47,16 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
-  font-size: 16px;
+  font-size: 1rem;
+}
+
+body.alto-contraste .card,
+body.alto-contraste .lote-item,
+body.alto-contraste .btn,
+body.alto-contraste input,
+body.alto-contraste select {
+  border-width: 2px;
+  border-color: #ffffff;
 }
 
 :focus-visible {
@@ -118,6 +149,20 @@ body {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.btn-acessibilidade {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+}
+
+.btn-acessibilidade[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--text);
 }
 
 .btn-primary {
