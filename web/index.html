@@ -14,7 +14,31 @@
       <h1>Piscicultura PWA MVP — Itapeva - MG</h1>
       <p>Manejo diário, encomendas, disponibilidade e fila offline</p>
     </div>
-    <div class="status-bar" aria-label="Indicadores de conectividade e fila">
+    <div class="status-bar" aria-label="Indicadores de conectividade, acessibilidade e fila">
+      <button
+        type="button"
+        id="btn-contraste"
+        class="btn btn-acessibilidade"
+        aria-pressed="false"
+      >
+        🌗 Alto contraste: Desligado
+      </button>
+      <button
+        type="button"
+        id="btn-fonte-menos"
+        class="btn btn-acessibilidade"
+        aria-label="Diminuir tamanho da fonte"
+      >
+        A-
+      </button>
+      <button
+        type="button"
+        id="btn-fonte-mais"
+        class="btn btn-acessibilidade"
+        aria-label="Aumentar tamanho da fonte"
+      >
+        A+
+      </button>
       <span id="conexao-badge" class="badge badge-online" role="status">🟢 Online</span>
       <span id="fila-badge" class="badge badge-fila" role="status">⏳ Fila: 0</span>
     </div>
