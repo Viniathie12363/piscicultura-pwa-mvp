@@ -8,12 +8,17 @@ import {
 
 const state = {
   lotes: [],
-  fila: []
+  fila: [],
+  altoContraste: localStorage.getItem("piscicultura_alto_contraste") === "true",
+  escalaFonte: Number(localStorage.getItem("piscicultura_escala_fonte") || "1")
 };
 
 const el = {
   conexaoBadge: document.getElementById("conexao-badge"),
   filaBadge: document.getElementById("fila-badge"),
+  btnContraste: document.getElementById("btn-contraste"),
+  btnFonteMenos: document.getElementById("btn-fonte-menos"),
+  btnFonteMais: document.getElementById("btn-fonte-mais"),
   tabs: Array.from(document.querySelectorAll(".nav-btn")),
   panels: {
     menu: document.getElementById("painel-menu"),
@@ -28,6 +33,22 @@ const el = {
   btnSincronizar: document.getElementById("btn-sincronizar"),
   btnIrManejo: document.getElementById("btn-ir-manejo")
 };
+
+function aplicarAcessibilidade() {
+  const escalaSegura = Math.min(1.3, Math.max(0.9, Number(state.escalaFonte.toFixed(2))));
+  state.escalaFonte = escalaSegura;
+
+  document.body.classList.toggle("alto-contraste", state.altoContraste);
+  document.documentElement.style.setProperty("--font-scale", String(escalaSegura));
+
+  el.btnContraste.setAttribute("aria-pressed", String(state.altoContraste));
+  el.btnContraste.textContent = state.altoContraste
+    ? "🌗 Alto contraste: Ligado"
+    : "🌗 Alto contraste: Desligado";
+
+  localStorage.setItem("piscicultura_alto_contraste", String(state.altoContraste));
+  localStorage.setItem("piscicultura_escala_fonte", String(escalaSegura));
+}
 
 function calcularAlertaLocal(lote) {
   const disponivel = Number((lote.saldo_vivo_estimado_kg - lote.encomendas_comprometidas_kg).toFixed(2));
@@ -152,6 +173,21 @@ async function sincronizarFila() {
   }
 }
 
+el.btnContraste.addEventListener("click", () => {
+  state.altoContraste = !state.altoContraste;
+  aplicarAcessibilidade();
+});
+
+el.btnFonteMais.addEventListener("click", () => {
+  state.escalaFonte += 0.1;
+  aplicarAcessibilidade();
+});
+
+el.btnFonteMenos.addEventListener("click", () => {
+  state.escalaFonte -= 0.1;
+  aplicarAcessibilidade();
+});
+
 el.tabs.forEach((btn) => btn.addEventListener("click", () => selecionarAba(btn.dataset.tab)));
 el.btnIrManejo.addEventListener("click", () => selecionarAba("manejo"));
 el.btnSincronizar.addEventListener("click", sincronizarFila);
@@ -225,4 +261,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
+aplicarAcessibilidade();
 carregarLotes();
