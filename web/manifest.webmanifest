@@ -1,0 +1,10 @@
+{
+  "name": "Piscicultura MVP - Itapeva MG",
+  "short_name": "Piscicultura MVP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1320",
+  "theme_color": "#0f4c81",
+  "orientation": "portrait-primary",
+  "icons": []
+}

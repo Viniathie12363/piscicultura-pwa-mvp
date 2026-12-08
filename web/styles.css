@@ -1,0 +1,264 @@
+:root {
+  --bg: #0b1320;
+  --surface: #142238;
+  --surface-alt: #1b2d4a;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #38bdf8;
+  --accent-contrast: #06131f;
+  --ok-bg: #0d3b2e;
+  --ok-border: #34d399;
+  --warn-bg: #3b2d0b;
+  --warn-border: #fbbf24;
+  --err-bg: #451219;
+  --err-border: #f87171;
+  --focus: #fde047;
+  --font-scale: 1;
+}
+
+body.alto-contraste {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-alt: #1a1a1a;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --accent: #ffff00;
+  --accent-contrast: #000000;
+  --ok-bg: #002b18;
+  --ok-border: #00ff88;
+  --warn-bg: #332200;
+  --warn-border: #ffff00;
+  --err-bg: #3b0008;
+  --err-border: #ff5566;
+  --focus: #00ffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+body.alto-contraste .card,
+body.alto-contraste .lote-item,
+body.alto-contraste .btn,
+body.alto-contraste input,
+body.alto-contraste select {
+  border-width: 2px;
+  border-color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--surface-alt);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border: 2px solid currentColor;
+}
+
+.badge-online {
+  color: #6ee7b7;
+  background: var(--ok-bg);
+}
+
+.badge-offline {
+  color: #fca5a5;
+  background: var(--err-bg);
+}
+
+.badge-fila {
+  color: #fde68a;
+  background: var(--warn-bg);
+}
+
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg);
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--surface-alt);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-acessibilidade {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+}
+
+.btn-acessibilidade[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--text);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.nav-btn {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--surface-alt);
+}
+
+.nav-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--text);
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--muted);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.alerta {
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  border-left: 6px solid;
+}
+
+.alerta-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.alerta-atencao {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.alerta-excedido {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+}
+
+.feedback-erro {
+  background: var(--err-bg);
+  border: 2px solid var(--err-border);
+  color: #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.feedback-ok {
+  background: var(--ok-bg);
+  border: 2px solid var(--ok-border);
+  color: #a7f3d0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.lote-item {
+  border: 1px solid var(--surface-alt);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none;
+}
